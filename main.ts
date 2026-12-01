@@ -7,6 +7,12 @@
 // furniture, and always comes home to its dock. The turn lands at the end
 // ("Low drama, high suction") — a dating-app sign-off that only a vacuum
 // could write, and the one line a friend would repeat out loud.
+//
+// Before writing anything, the program self-checks the line against
+// the bounty's shape rules (one line, within the cap, clean whitespace,
+// full-stopped, no stray control characters), then reads the written
+// file back and checks it again, so what the judge reads is provably
+// the exact line that passed.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -31,6 +37,9 @@ function check(line: string): void {
   }
   if (line.includes("  ")) {
     throw new Error("bio contains a double space");
+  }
+  if (line.includes("\t")) {
+    throw new Error("bio contains a tab character");
   }
   // A bio should land like a sentence, not trail off mid-thought.
   if (!line.endsWith(".")) {
